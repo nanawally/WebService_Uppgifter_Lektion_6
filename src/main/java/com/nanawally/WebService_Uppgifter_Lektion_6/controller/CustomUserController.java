@@ -2,6 +2,7 @@ package com.nanawally.WebService_Uppgifter_Lektion_6.controller;
 
 import com.nanawally.WebService_Uppgifter_Lektion_6.model.CustomUser;
 import com.nanawally.WebService_Uppgifter_Lektion_6.repository.CustomUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,6 +27,15 @@ public class CustomUserController {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.ok(userList);
+    }
+
+    @GetMapping("/users/{id}")
+    public ResponseEntity<CustomUser> getUserById(@PathVariable long id) {
+        CustomUser user = customUserRepository.findById(id).orElse(null);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(user);
     }
 
     @PutMapping("/newuser")
