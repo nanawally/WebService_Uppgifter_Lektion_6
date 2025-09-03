@@ -1,10 +1,10 @@
-package com.nanawally.WebService_Uppgifter_Lektion_6;
+package com.nanawally.WebService_Uppgifter_Lektion_7;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class WebServiceUppgifterLektion6ApplicationTests {
+class WebServiceUppgifterLektion7ApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -1,13 +1,13 @@
-package com.nanawally.WebService_Uppgifter_Lektion_6;
+package com.nanawally.WebService_Uppgifter_Lektion_7;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class WebServiceUppgifterLektion6Application {
+public class WebServiceUppgifterLektion7Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(WebServiceUppgifterLektion6Application.class, args);
+		SpringApplication.run(WebServiceUppgifterLektion7Application.class, args);
 	}
 
 }
