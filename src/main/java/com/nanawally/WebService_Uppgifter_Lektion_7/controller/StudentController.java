@@ -40,30 +40,12 @@ public class StudentController {
     }
 
     @PostMapping("/newstudent")
-    public ResponseEntity<?> createNewStudent(
-            @RequestParam String firstName,
-            @RequestParam String lastName,
-            @RequestParam String email
-    ) {
-        if (firstName == null || firstName.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Username is required.");
+    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+        if (studentRepository.findStudentByEmail(student.getEmail()).isPresent()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
-
-        if (lastName == null || lastName.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body("Password is required.");
-        }
-
-        if (studentRepository.findStudentByEmail(email).isPresent()) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Username already exists.");
-        }
-
-        Student student = new Student();
-        student.setFirstName(firstName);
-        student.setLastName(lastName);
-        student.setEmail(email);
         studentRepository.save(student);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(student);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
 }
